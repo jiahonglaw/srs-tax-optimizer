@@ -1,0 +1,14 @@
+2024_edition_rows:
+  - { min_income: 0,       tax_rate: 0.000, tax_baseline: 0 }
+  - { min_income: 20000,   tax_rate: 0.020, tax_baseline: 0 }
+  - { min_income: 30000,   tax_rate: 0.035, tax_baseline: 200 }
+  - { min_income: 40000,   tax_rate: 0.070, tax_baseline: 550 }
+  - { min_income: 80000,   tax_rate: 0.115, tax_baseline: 3350 }
+  - { min_income: 120000,  tax_rate: 0.150, tax_baseline: 7950 }
+  - { min_income: 160000,  tax_rate: 0.180, tax_baseline: 13950 }
+  - { min_income: 200000,  tax_rate: 0.190, tax_baseline: 21150 }
+  - { min_income: 240000,  tax_rate: 0.195, tax_baseline: 28750 }
+  - { min_income: 280000,  tax_rate: 0.200, tax_baseline: 36550 }
+  - { min_income: 320000,  tax_rate: 0.220, tax_baseline: 44550 }
+  - { min_income: 500000,  tax_rate: 0.230, tax_baseline: 84150 }
+  - { min_income: 1000000, tax_rate: 0.240, tax_baseline: 199150 }
