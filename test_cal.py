@@ -25,3 +25,4 @@ def test_cached_at_top_open_bracket():
 
 
 # Test if optimizers are working correctly.
+def test_optimizer
