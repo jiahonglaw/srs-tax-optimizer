@@ -1,7 +1,7 @@
 import pytest
 import time
 from tax_calculations import compute_tax_naive, compute_tax_cached, brackets
-
+from tax_optimizer import total_tax_for_schedule, total_tax_even_split, find_optimal_n
 
 # Test if tax rate calculations are correct.
 
@@ -25,4 +25,21 @@ def test_cached_at_top_open_bracket():
 
 
 # Test if optimizers are working correctly.
-def test_optimizer
+
+
+def test_optimizer_tax_schedule():
+    
+    withdrawals = [40000] * 11
+    other_income = [0] * 11
+    n = 11
+    total_balance = 40000*n
+    assert total_tax_for_schedule(withdrawals,other_income,brackets) == pytest.approx(total_tax_even_split(total_balance,n,brackets))
+
+
+def test_optimal_n():
+    result = find_optimal_n(440000,list(range(1,12)), brackets)
+    assert result == 11
+    
+def test_find_optimal_n_rejects_too_many_withdrawals():
+    with pytest.raises(ValueError):
+        find_optimal_n(440000,[5,20],brackets)

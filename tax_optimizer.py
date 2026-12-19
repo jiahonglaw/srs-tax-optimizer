@@ -1,3 +1,17 @@
+# DESIGN NOTE (v1): plain functions, not a class.
+# None of these functions need to hold state between calls — each one
+# takes everything it needs as arguments and returns a result, with no
+# shared data that needs to persist across multiple calls.
+#
+# TODO (v2, revisit once the dashboard integration exists): if the
+# dashboard's actual calling pattern turns out to need a stateful
+# "session" — e.g. configure total_balance/brackets once, then call
+# many optimizer questions against that same configuration without
+# re-passing them every time — that would justify wrapping this in a
+# class. Not building that speculatively now: YAGNI until a second
+# real consumer with that calling pattern actually exists.
+
+
 import yaml
 from tax_calculations import compute_tax_cached, brackets
 
@@ -57,11 +71,5 @@ def find_optimal_n(total_balance,candidate_ns, brackets):
 
     return optimal_n
 
-
-
-if __name__ == "__main__":
-    print(find_optimal_n(440000,range(1,12),brackets))
-    for i in range(1,12):
-        print(total_tax_even_split(800000, i, brackets))
 
 
