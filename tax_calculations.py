@@ -1,5 +1,4 @@
 import yaml
-import pytest
 
 income_tax_table = yaml.safe_load(open('tax_table.yaml'))
 brackets = income_tax_table['2024_edition_rows']
