@@ -64,12 +64,10 @@ def find_optimal_n(total_balance,candidate_ns, brackets):
         total_tax = total_tax_even_split(total_balance, n, brackets)
         results.append((n, total_tax))
 
-    min_entry = min(results, key=lambda r:r[1])
+    min_entry = min(results, key=lambda r:(r[1],r[0]))
 
     optimal_n = min_entry[0]
     
 
     return optimal_n
-
-
 

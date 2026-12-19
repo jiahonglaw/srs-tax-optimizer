@@ -39,7 +39,17 @@ def test_optimizer_tax_schedule():
 def test_optimal_n():
     result = find_optimal_n(440000,list(range(1,12)), brackets)
     assert result == 11
-    
+
 def test_find_optimal_n_rejects_too_many_withdrawals():
     with pytest.raises(ValueError):
         find_optimal_n(440000,[5,20],brackets)
+
+
+def test_optimal_n_2():
+    result = find_optimal_n(120000,list(range(1,12)), brackets)
+    assert result == 3
+
+
+def test_case_1_five_years():
+    assert total_tax_even_split(440000, 5, brackets) == pytest.approx(4150, abs=0.01)
+
